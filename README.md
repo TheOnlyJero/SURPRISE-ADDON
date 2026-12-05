@@ -76,6 +76,9 @@ No he podido abrir Minecraft, así que **nada está probado dentro del juego**. 
 - Validación contra los esquemas JSON de Bedrock de la comunidad (Blockception): todo pasa salvo
   `hover_height` del Destello, que uso como array igual que el Allay oficial de 1.26.
 - Texturas revisadas en hojas de vista previa (`docs/previews/`) junto a texturas vanilla de referencia.
+- Las texturas de la 1.1 salen de referencias reales con Codixel: paletas medidas y detalles pixelados del
+  Hubble eXtreme Deep Field y de una foto lunar (dominio público), más texturas vanilla. Detalle en
+  `docs/DECISIONS.md` y `tools/refs/CREDITS.md`.
 
 ## Lo que no se pudo verificar
 - Comportamiento real en el juego: vuelo de las criaturas, ritmo de caída de estrellas, equilibrio

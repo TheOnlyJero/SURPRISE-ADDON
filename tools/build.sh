@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 if [[ "${1:-}" == "--assets" ]]; then
-  node tex_items.js && node tex_blocks.js && node tex_entities.js
+  node tex_items.js && node tex_blocks.js && node tex_entities.js && node tex_expansion.js
   python3 gen_particles.py && python3 gen_rp.py && python3 gen_lang.py && python3 gen_sounds.py
 fi
 python3 validate.py

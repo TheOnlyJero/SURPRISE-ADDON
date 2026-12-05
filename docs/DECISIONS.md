@@ -46,3 +46,26 @@
   "food" category.
 - **Reused models:** the Matriarch reuses the moth geometry at 2.6x scale with its own texture,
   and armor uses vanilla humanoid armor geometry via attachables.
+
+## v1.1 textures (rebuilt from references)
+- **Why:** the first 1.1 textures were hand-placed grids with guessed ramps. Jero asked for them to
+  follow the Codixel method with real references.
+- **Reference access:** the session's network only reached PyPI, npm and GitHub, so photo hosts
+  (Wikimedia, NASA, ESA) were blocked. Public-domain photos came from Python packages instead:
+  the Hubble eXtreme Deep Field and a lunar surface image from `scikit-image`. The meteorite and
+  comet looks come from text sources (`tools/refs/CREDITS.md`). Vanilla Bedrock textures are
+  references for style and palette.
+- **Palettes:** every ramp is measured (`P.quantize` → `P.hueRampFrom`, cached in `refs/palettes.json`).
+  Starmetal = vanilla iron lightness + the blue galaxy's hue. Galaxy, ice, rose and nebula ramps come
+  from deep-field crops. Wood, dough, brass and glass come from vanilla.
+- **Pixelated from photos:** the spiral galaxy inside the Astral Core and the tonic, the deep-field
+  starfield in the Void Heart, starglass and Matriarch wings, and the lunar crater in the comet core.
+- **Star motif rebuilt, not pixelated:** at 5–11 px the photographed star turns into a blob of bloom.
+  The motif keeps its structure instead: core, 4 long axis spikes (teal in the photo) and 4 short
+  diagonal spikes (magenta).
+- **Shading:** one light from the top left. Shapes are lit by the slope of a bevel/volume height
+  field, banded with `P.band` (dither only at band edges), then `P.rimLight` + `P.selout`. Starmetal
+  carries a faint Widmanstätten etch (3 line families at 60°, pixel-perfect, one step darker).
+- **Checks:** `P.edgeCheck` and `P.colorCount` run for every item. The only edge findings are the
+  1 px handles of the sword, pickaxe and staff, the bottle neck, and one pixel each on the
+  chestplate and leggings, all by design.
