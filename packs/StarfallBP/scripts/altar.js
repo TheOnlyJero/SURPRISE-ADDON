@@ -3,6 +3,7 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { ID, PARTICLE, SOUND } from "./config.js";
 import { getState, saveState } from "./store.js";
 import { startShowerNow } from "./stars.js";
+import { unlock } from "./constellations.js";
 import { isNight, tr, blockAt, particle, sound, isCreative, countItem, takeItem } from "./util.js";
 
 const ICON = "textures/items/starfall/";
@@ -191,4 +192,5 @@ export async function openAltar(player, dim, at) {
   particle(dim, PARTICLE.wish, { x: at.x, y: at.y + 0.6, z: at.z });
   sound(dim, SOUND.wish, at, 1.2, 1);
   player.sendMessage(tr(`starfall.wish.${wish.id}.granted`));
+  unlock(player, "wisher");
 }

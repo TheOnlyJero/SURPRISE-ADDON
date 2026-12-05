@@ -2,7 +2,7 @@ import { world } from "@minecraft/server";
 
 /**
  * Persistent world state, saved as JSON in world dynamic properties.
- * @typedef {{x:number,y:number,z:number,born:number,cool?:boolean}} StarRecord
+ * @typedef {{x:number,y:number,z:number,born:number,cool?:boolean,kind?:string}} StarRecord
  */
 
 const STARS_KEY = "starfall:stars";
@@ -10,7 +10,10 @@ const STATE_KEY = "starfall:state";
 
 /** @type {StarRecord[] | undefined} */
 let stars;
-/** @type {{shower:boolean, wishShower:boolean, weather:string, wasNight:boolean} | undefined} */
+/**
+ * @typedef {{shower:boolean, wishShower:boolean, weather:string, wasNight:boolean, cometAt:number, matriarchDone:boolean}} WorldState
+ * @type {WorldState | undefined}
+ */
 let state;
 
 /** @returns {StarRecord[]} */
@@ -47,7 +50,7 @@ export function removeStar(loc) {
 
 export function getState() {
   if (!state) {
-    const defaults = { shower: false, wishShower: false, weather: "Clear", wasNight: false };
+    const defaults = { shower: false, wishShower: false, weather: "Clear", wasNight: false, cometAt: -1, matriarchDone: false };
     try {
       const raw = world.getDynamicProperty(STATE_KEY);
       state = typeof raw === "string" ? { ...defaults, ...JSON.parse(raw) } : defaults;
@@ -55,7 +58,7 @@ export function getState() {
       state = defaults;
     }
   }
-  return /** @type {{shower:boolean, wishShower:boolean, weather:string, wasNight:boolean}} */ (state);
+  return /** @type {WorldState} */ (state);
 }
 
 export function saveState() {

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:starcaller_staff"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " HA",
+      " IH",
+      "I  "
+    ],
+    "key": {
+      "A": {
+        "item": "starfall:astral_core"
+      },
+      "H": {
+        "item": "starfall:void_heart"
+      },
+      "I": {
+        "item": "starfall:starmetal_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "starfall:astral_core"
+      }
+    ],
+    "result": {
+      "item": "starfall:starcaller_staff",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starfall:starmetal_chestplate",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.chestplate"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starfall_starmetal_chestplate",
+      "minecraft:display_name": {
+        "value": "item.starfall:starmetal_chestplate.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 14
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 7
+      },
+      "minecraft:durability": {
+        "damage_chance": {
+          "min": 60,
+          "max": 100
+        },
+        "max_durability": 440
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "starfall:starmetal_ingot"
+            ],
+            "repair_amount": "q.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor",
+          "minecraft:trimmable_armors",
+          "starfall:starmetal_armor"
+        ]
+      }
+    }
+  }
+}

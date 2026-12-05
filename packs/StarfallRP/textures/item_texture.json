@@ -19,6 +19,42 @@
     },
     "starfall_star_journal": {
       "textures": "textures/items/starfall/star_journal"
+    },
+    "starfall_starmetal_ingot": {
+      "textures": "textures/items/starfall/starmetal_ingot"
+    },
+    "starfall_starmetal_helmet": {
+      "textures": "textures/items/starfall/starmetal_helmet"
+    },
+    "starfall_starmetal_chestplate": {
+      "textures": "textures/items/starfall/starmetal_chestplate"
+    },
+    "starfall_starmetal_leggings": {
+      "textures": "textures/items/starfall/starmetal_leggings"
+    },
+    "starfall_starmetal_boots": {
+      "textures": "textures/items/starfall/starmetal_boots"
+    },
+    "starfall_starmetal_sword": {
+      "textures": "textures/items/starfall/starmetal_sword"
+    },
+    "starfall_starmetal_pickaxe": {
+      "textures": "textures/items/starfall/starmetal_pickaxe"
+    },
+    "starfall_astral_core": {
+      "textures": "textures/items/starfall/astral_core"
+    },
+    "starfall_void_heart": {
+      "textures": "textures/items/starfall/void_heart"
+    },
+    "starfall_starcaller_staff": {
+      "textures": "textures/items/starfall/starcaller_staff"
+    },
+    "starfall_comet_cookie": {
+      "textures": "textures/items/starfall/comet_cookie"
+    },
+    "starfall_starlight_tonic": {
+      "textures": "textures/items/starfall/starlight_tonic"
     }
   }
 }

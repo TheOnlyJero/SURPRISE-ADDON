@@ -7,21 +7,67 @@ def w(rel, data):
     json.dump(data, open(p, "w"), indent=2)
 
 # --- Texture atlases -------------------------------------------------------
-items = ["star_shard", "stardust", "starseed", "star_compass", "shooting_star", "star_journal"]
+items = ["star_shard", "stardust", "starseed", "star_compass", "shooting_star", "star_journal",
+         "starmetal_ingot", "starmetal_helmet", "starmetal_chestplate", "starmetal_leggings", "starmetal_boots",
+         "starmetal_sword", "starmetal_pickaxe", "astral_core", "void_heart", "starcaller_staff", "comet_cookie", "starlight_tonic"]
 w("textures/item_texture.json", {"resource_pack_name": "starfall", "texture_name": "atlas.items",
   "texture_data": {f"starfall_{i}": {"textures": f"textures/items/starfall/{i}"} for i in items}})
-blocks = ["starstone", "starstone_bricks", "altar_top", "altar_side", "fallen_star", "star_lantern"] + [f"starbloom_{i}" for i in range(4)]
+blocks = ["starstone", "starstone_bricks", "altar_top", "altar_side", "fallen_star", "star_lantern"] + [f"starbloom_{i}" for i in range(4)] + \
+         ["polished_starstone", "chiseled_starstone", "starstone_pillar", "starstone_pillar_top", "starglass", "comet_core", "telescope"]
 w("textures/terrain_texture.json", {"resource_pack_name": "starfall", "texture_name": "atlas.terrain", "padding": 8, "num_mip_levels": 4,
   "texture_data": {f"starfall_{b}": {"textures": f"textures/blocks/starfall/{b}"} for b in blocks}})
-w("textures/flipbook_textures.json", [{"flipbook_texture": "textures/blocks/starfall/fallen_star", "atlas_tile": "starfall_fallen_star",
-  "ticks_per_frame": 6, "blend_frames": True}])
+w("textures/flipbook_textures.json", [
+  {"flipbook_texture": "textures/blocks/starfall/fallen_star", "atlas_tile": "starfall_fallen_star", "ticks_per_frame": 6, "blend_frames": True},
+  {"flipbook_texture": "textures/blocks/starfall/comet_core", "atlas_tile": "starfall_comet_core", "ticks_per_frame": 4, "blend_frames": True}])
 w("blocks.json", {"format_version": "1.21.40",
   "starfall:fallen_star": {"sound": "amethyst_block"},
   "starfall:starstone": {"sound": "stone"},
   "starfall:starstone_bricks": {"sound": "stone"},
   "starfall:starbloom": {"sound": "grass"},
   "starfall:star_lantern": {"sound": "lantern"},
-  "starfall:wishing_altar": {"sound": "stone"}})
+  "starfall:wishing_altar": {"sound": "stone"},
+  "starfall:polished_starstone": {"sound": "stone"},
+  "starfall:chiseled_starstone": {"sound": "stone"},
+  "starfall:starstone_pillar": {"sound": "stone"},
+  "starfall:starglass": {"sound": "glass"},
+  "starfall:comet_core": {"sound": "amethyst_block"},
+  "starfall:telescope": {"sound": "wood"}})
+
+# --- Telescope geometry (texture 32x32) ---
+def cube(origin, size, uvmap, pivot=None, rot=None):
+    c = {"origin": origin, "size": size, "uv": uvmap}
+    if rot: c["pivot"] = pivot; c["rotation"] = rot
+    return c
+def uvf(side, side_size, end, end_size):
+    return {"north": {"uv": end, "uv_size": end_size}, "south": {"uv": [16, 0], "uv_size": [4, 4]},
+            "east": {"uv": side, "uv_size": side_size}, "west": {"uv": side, "uv_size": side_size},
+            "up": {"uv": side, "uv_size": side_size}, "down": {"uv": side, "uv_size": side_size}}
+leg = {d: {"uv": [0, 8], "uv_size": [1, 12]} for d in ["north", "south", "east", "west"]}
+leg.update({"up": {"uv": [0, 8], "uv_size": [1, 1]}, "down": {"uv": [0, 8], "uv_size": [1, 1]}})
+mount = {d: {"uv": [4, 8], "uv_size": [3, 3]} for d in ["north", "south", "east", "west", "up", "down"]}
+tube_side = {"uv": [0, 0], "uv_size": [12, 4]}
+tube = {"north": {"uv": [12, 0], "uv_size": [4, 4]}, "south": {"uv": [16, 0], "uv_size": [4, 4]},
+        "east": tube_side, "west": tube_side, "up": tube_side, "down": tube_side}
+w("models/blocks/telescope.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [{
+  "description": {"identifier": "geometry.starfall.telescope", "texture_width": 32, "texture_height": 32,
+                  "visible_bounds_width": 2, "visible_bounds_height": 2.5, "visible_bounds_offset": [0, 0.75, 0]},
+  "bones": [{"name": "root", "pivot": [0, 0, 0], "cubes": [
+    cube([-0.5, 0, -4], [1, 11, 1], leg, [0, 10, 0], [-18, 0, 0]),
+    cube([-4, 0, 2.5], [1, 11, 1], leg, [0, 10, 0], [16, 0, -16]),
+    cube([3, 0, 2.5], [1, 11, 1], leg, [0, 10, 0], [16, 0, 16]),
+    cube([-1.5, 10, -1.5], [3, 3, 3], mount),
+    cube([-2, 12, -6], [4, 4, 12], {k: (v if k in ("north", "south") else {"uv": [0, 0], "uv_size": [12, 4]}) for k, v in tube.items()}, [0, 14, 0], [-25, 0, 0])]}]}]})
+
+# --- Armor attachables ---
+for piece, geo, var, tex in [("helmet", "helmet", "helmet_layer_visible", 1), ("chestplate", "chestplate", "chest_layer_visible", 1),
+                             ("leggings", "leggings", "leg_layer_visible", 2), ("boots", "boots", "boot_layer_visible", 1)]:
+    w(f"attachables/starmetal_{piece}.json", {"format_version": "1.8.0", "minecraft:attachable": {"description": {
+      "identifier": f"starfall:starmetal_{piece}",
+      "materials": {"default": "armor", "enchanted": "armor_enchanted"},
+      "textures": {"default": f"textures/models/armor/starmetal_{tex}", "enchanted": "textures/misc/enchanted_actor_glint"},
+      "geometry": {"default": f"geometry.humanoid.armor.{geo}"},
+      "scripts": {"parent_setup": f"v.{var} = 0.0;"},
+      "render_controllers": ["controller.render.armor"]}}})
 
 # --- Geometry --------------------------------------------------------------
 w("models/entity/glimmer.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [{
@@ -79,16 +125,30 @@ w("animation_controllers/shooting_star.animation_controllers.json", {"format_ver
 # --- Render controller & client entities -------------------------------------
 w("render_controllers/starfall.render_controllers.json", {"format_version": "1.8.0", "render_controllers": {
   "controller.render.starfall.default": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}],
-                                          "textures": ["Texture.default"], "is_hurt_color": {"r": 0.6, "g": 0.2, "b": 0.6, "a": 0.5}}}})
+                                          "textures": ["Texture.default"], "is_hurt_color": {"r": 0.6, "g": 0.2, "b": 0.6, "a": 0.5}},
+  "controller.render.starfall.glimmer": {"arrays": {"textures": {"Array.skins": ["Texture.default", "Texture.ice", "Texture.rose"]}},
+                                          "geometry": "Geometry.default", "materials": [{"*": "Material.default"}],
+                                          "textures": ["Array.skins[q.variant]"]}}})
+w("entity/void_matriarch.entity.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {
+  "identifier": "starfall:void_matriarch",
+  "materials": {"default": "entity_emissive_alpha"},
+  "textures": {"default": "textures/entity/starfall/void_matriarch"},
+  "geometry": {"default": "geometry.starfall.void_moth"},
+  "animations": {"fly": "animation.starfall.void_moth.fly", "look": "animation.starfall.void_moth.look"},
+  "particle_effects": {"aura": "starfall:moth_aura"},
+  "scripts": {"animate": ["fly", "look"]},
+  "render_controllers": ["controller.render.starfall.default"],
+  "spawn_egg": {"base_color": "#12081f", "overlay_color": "#ff9a7a"}}}})
 w("entity/glimmer.entity.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {
   "identifier": "starfall:glimmer",
   "materials": {"default": "entity_emissive_alpha"},
-  "textures": {"default": "textures/entity/starfall/glimmer"},
+  "textures": {"default": "textures/entity/starfall/glimmer", "ice": "textures/entity/starfall/glimmer_ice",
+               "rose": "textures/entity/starfall/glimmer_rose"},
   "geometry": {"default": "geometry.starfall.glimmer"},
   "animations": {"idle": "animation.starfall.glimmer.idle"},
   "particle_effects": {"aura": "starfall:glimmer_aura"},
   "scripts": {"animate": ["idle"]},
-  "render_controllers": ["controller.render.starfall.default"],
+  "render_controllers": ["controller.render.starfall.glimmer"],
   "spawn_egg": {"base_color": "#f7d978", "overlay_color": "#7fd6ff"}}}})
 w("entity/void_moth.entity.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {
   "identifier": "starfall:void_moth",
@@ -131,10 +191,19 @@ w("sounds/sound_definitions.json", {"format_version": "1.20.20", "sound_definiti
   "starfall.moth.devour": snd("hostile", ["moth/devour"], 1.0, 1.0, 4, 48),
   "starfall.altar.wish": snd("block", ["altar/wish"], 1.0),
   "starfall.shower.start": snd("ui", ["shower/start"], 0.9),
-  "starfall.bloom.grow": snd("block", ["bloom/grow"], 0.7)}})
+  "starfall.bloom.grow": snd("block", ["bloom/grow"], 0.7),
+  "starfall.comet.fall": snd("weather", ["comet/fall"], 1.0),
+  "starfall.matriarch.roar": snd("hostile", ["matriarch/roar"], 1.0, 1.0, 8, 96),
+  "starfall.matriarch.pulse": snd("hostile", ["matriarch/pulse"], 1.0, 1.0, 4, 48),
+  "starfall.matriarch.hurt": snd("hostile", ["moth/hurt"], 1.0, 0.6),
+  "starfall.matriarch.death": snd("hostile", ["matriarch/roar"], 1.0, 0.7),
+  "starfall.constellation": snd("ui", ["ui/constellation"], 0.9),
+  "starfall.staff.cast": snd("player", ["staff/cast"], 0.8)}})
 w("sounds.json", {"entity_sounds": {"entities": {
   "starfall:glimmer": {"volume": 1.0, "pitch": [0.9, 1.15], "events": {
      "ambient": "starfall.glimmer.ambient", "hurt": "starfall.glimmer.hurt", "death": "starfall.glimmer.death"}},
   "starfall:void_moth": {"volume": 1.0, "pitch": [0.85, 1.1], "events": {
-     "ambient": "starfall.moth.ambient", "hurt": "starfall.moth.hurt", "death": "starfall.moth.death"}}}}})
+     "ambient": "starfall.moth.ambient", "hurt": "starfall.moth.hurt", "death": "starfall.moth.death"}},
+  "starfall:void_matriarch": {"volume": 1.0, "pitch": [0.55, 0.7], "events": {
+     "ambient": "starfall.moth.ambient", "hurt": "starfall.matriarch.hurt", "death": "starfall.matriarch.death"}}}}})
 print("sounds json written")

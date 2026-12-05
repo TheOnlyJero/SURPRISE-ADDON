@@ -10,6 +10,11 @@ export const ID = {
   glimmer: "starfall:glimmer",
   moth: "starfall:void_moth",
   shootingStar: "starfall:shooting_star",
+  cometCore: "starfall:comet_core",
+  matriarch: "starfall:void_matriarch",
+  astralCore: "starfall:astral_core",
+  staff: "starfall:starcaller_staff",
+  starmetalArmor: ["starfall:starmetal_helmet", "starfall:starmetal_chestplate", "starfall:starmetal_leggings", "starfall:starmetal_boots"],
 };
 
 export const PARTICLE = {
@@ -30,6 +35,11 @@ export const SOUND = {
   wish: "starfall.altar.wish",
   shower: "starfall.shower.start",
   bloom: "starfall.bloom.grow",
+  comet: "starfall.comet.fall",
+  roar: "starfall.matriarch.roar",
+  pulse: "starfall.matriarch.pulse",
+  constellation: "starfall.constellation",
+  staff: "starfall.staff.cast",
 };
 
 /** Ticks of day when stars may fall (vanilla night is 13000–23000). */
@@ -50,3 +60,7 @@ export const MOTH_CHANCE = 0.45;
 export const MOTH_SHOWER_CHANCE = 0.25;
 /** Seconds a Void Moth must feed on a star to devour it. */
 export const MOTH_EAT_SECONDS = 4;
+
+/** Chance that a comet falls on a given night (normal / meteor shower). */
+export const COMET_CHANCE = 0.15;
+export const COMET_SHOWER_CHANCE = 0.6;

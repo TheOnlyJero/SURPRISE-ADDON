@@ -2,6 +2,7 @@ import { world, system, ItemStack } from "@minecraft/server";
 import { ID, PARTICLE, SOUND, MOTH_EAT_SECONDS } from "./config.js";
 import { getStars, saveStars } from "./store.js";
 import { dist2, randRange, blockAt, particle, sound } from "./util.js";
+import { unlock } from "./constellations.js";
 
 const EAT_KEY = "starfall:eat";
 const GORGED_KEY = "starfall:gorged";
@@ -28,7 +29,7 @@ export function spawnMothNear(dim, c) {
 function nearestStar(loc, maxDist) {
   let best, bestD = maxDist * maxDist;
   for (const s of getStars()) {
-    if (s.cool) continue;
+    if (s.cool || s.kind === "comet") continue;
     const d = dist2(loc, { x: s.x + 0.5, y: s.y + 0.5, z: s.z + 0.5 });
     if (d < bestD) {
       bestD = d;
@@ -104,6 +105,8 @@ export function initMoths() {
   world.afterEvents.entityDie.subscribe(
     (e) => {
       const m = e.deadEntity;
+      const killer = e.damageSource?.damagingEntity;
+      if (killer?.typeId === "minecraft:player") unlock(/** @type {any} */ (killer), "moth_slayer");
       const mem = gorgedMoths.get(m.id);
       gorgedMoths.delete(m.id);
       let gorged = mem?.count ?? 0;

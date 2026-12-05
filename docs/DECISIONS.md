@@ -29,3 +29,20 @@
   uses an array, so the Glimmer follows the official file.
 - **Validation:** `tsc --checkJs` against the official typings, `tools/validate.py` (cross-references)
   and `tools/schema_check.py` (community JSON schemas). No in-game testing was possible.
+
+## v1.1 expansion
+- **Theme first:** every addition hangs off the night sky loop (stars → comets → the moths' mother),
+  so the add-on grows deeper instead of wider.
+- **Starmetal = iron + shard** keeps it reachable mid-game while still needing nights of star hunting.
+  Diamond tier, but the bonuses only work at night, so it doesn't replace netherite.
+- **Tool durability by script:** custom pickaxes don't lose durability on their own, so `gear.js`
+  applies the vanilla Unbreaking formula. Weapons already wear on hit.
+- **Comet crater only replaces natural blocks** (regex in `comets.js`) so it never destroys builds.
+- **Matriarch at most once per shower night** (`matriarchDone`, reset at nightfall); she dissolves
+  at dawn if not defeated and can come back on the next shower.
+- **Boss bar without a name key:** `minecraft:boss` shows the entity name, avoiding a raw lang key.
+- **Glimmer variants** use `minecraft:variant` + a render controller array, like vanilla cats.
+- **Food in the Equipment tab** (`itemGroup.name.miscFood` / `potion`): the 1.26 schema has no
+  "food" category.
+- **Reused models:** the Matriarch reuses the moth geometry at 2.6x scale with its own texture,
+  and armor uses vanilla humanoid armor geometry via attachables.

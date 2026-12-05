@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:telescope"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " GI",
+      " L ",
+      "L L"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "I": {
+        "item": "starfall:starmetal_ingot"
+      },
+      "L": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:glass"
+      }
+    ],
+    "result": {
+      "item": "starfall:telescope",
+      "count": 1
+    }
+  }
+}

@@ -17,5 +17,23 @@
   },
   "starfall:wishing_altar": {
     "sound": "stone"
+  },
+  "starfall:polished_starstone": {
+    "sound": "stone"
+  },
+  "starfall:chiseled_starstone": {
+    "sound": "stone"
+  },
+  "starfall:starstone_pillar": {
+    "sound": "stone"
+  },
+  "starfall:starglass": {
+    "sound": "glass"
+  },
+  "starfall:comet_core": {
+    "sound": "amethyst_block"
+  },
+  "starfall:telescope": {
+    "sound": "wood"
   }
 }

@@ -24,6 +24,18 @@
           "hurt": "starfall.moth.hurt",
           "death": "starfall.moth.death"
         }
+      },
+      "starfall:void_matriarch": {
+        "volume": 1.0,
+        "pitch": [
+          0.55,
+          0.7
+        ],
+        "events": {
+          "ambient": "starfall.moth.ambient",
+          "hurt": "starfall.matriarch.hurt",
+          "death": "starfall.matriarch.death"
+        }
       }
     }
   }

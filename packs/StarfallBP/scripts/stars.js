@@ -10,6 +10,19 @@ import { spawnMothNear } from "./moths.js";
 
 const overworld = () => world.getDimension("overworld");
 
+/** Other modules hook into the night cycle here (avoids circular imports). */
+export const hooks = {
+  /** @type {(() => void)[]} */ nightStart: [],
+  /** @type {(() => void)[]} */ dawn: [],
+  /** @type {(() => void)[]} */ second: [],
+  /** @type {(() => void)[]} */ shower: [],
+};
+
+/** Block id a tracked record should hold. */
+export function blockIdFor(s) {
+  return s.kind === "comet" ? ID.cometCore : ID.fallenStar;
+}
+
 /** Blocks a star should never land on. */
 function badLanding(typeId) {
   return (
@@ -18,6 +31,7 @@ function badLanding(typeId) {
     typeId.includes("fence") ||
     typeId.includes("wall") ||
     typeId === ID.fallenStar ||
+    typeId === ID.cometCore ||
     typeId === "minecraft:bedrock"
   );
 }
@@ -144,7 +158,7 @@ function impact(land) {
 function coolStar(dim, s) {
   const b = blockAt(dim, s);
   if (!b) return false; // not loaded yet, try later
-  if (b.typeId === ID.fallenStar) {
+  if (b.typeId === ID.fallenStar || b.typeId === ID.cometCore) {
     b.setType(ID.starstone);
     const c = { x: s.x + 0.5, y: s.y + 0.5, z: s.z + 0.5 };
     particle(dim, "minecraft:large_explosion", c);
@@ -159,6 +173,7 @@ function onNightStart() {
   st.wishShower = false;
   saveState();
   if (st.shower) announceShower();
+  for (const h of hooks.nightStart) h();
 }
 
 export function announceShower() {
@@ -171,6 +186,7 @@ export function announceShower() {
     });
     p.playSound(SOUND.shower, { volume: 1 });
   }
+  for (const h of hooks.shower) h();
 }
 
 /** Start a meteor shower right now (used by the Wishing Altar at night). */
@@ -188,6 +204,7 @@ function onDawn() {
   for (const s of getStars()) s.cool = true;
   saveStars();
   releaseWildGlimmers();
+  for (const h of hooks.dawn) h();
   for (const p of world.getAllPlayers()) {
     if (p.dimension.id === "minecraft:overworld") p.onScreenDisplay.setActionBar(tr("starfall.msg.dawn"));
   }
@@ -224,15 +241,16 @@ function tickSecond() {
     }
     const b = blockAt(dim, s);
     if (!b) continue;
-    if (b.typeId !== ID.fallenStar) {
+    if (b.typeId !== blockIdFor(s)) {
       stars.splice(i, 1);
       changed = true;
-    } else if (beaconPhase % 2 === 0) {
+    } else if (beaconPhase % 2 === 0 || s.kind === "comet") {
       particle(dim, PARTICLE.beacon, { x: s.x + 0.5, y: s.y + 0.9, z: s.z + 0.5 });
     }
   }
   beaconPhase++;
   if (changed) saveStars();
+  for (const h of hooks.second) h();
 
   // New stars.
   if (!night || st.weather !== WeatherType.Clear) return;

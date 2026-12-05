@@ -31,7 +31,18 @@ companions and wishes.
 | Entity | `starfall:glimmer` | Tameable star spirit, boosts Starblooms |
 | Entity | `starfall:void_moth` | Night hunter that eats stars and attacks |
 | Entity | `starfall:shooting_star` | Projectile |
+| Item | `starmetal_ingot`, `starmetal_*` armor, sword, pickaxe | v1.1 mid/late-game gear tier |
+| Item | `astral_core`, `void_heart` | Rare drops (comet core, Matriarch) |
+| Item | `starcaller_staff` | Homing star bolt, costs stardust |
+| Item | `comet_cookie`, `starlight_tonic` | Food with effects |
+| Block | `polished_starstone`, `chiseled_starstone`, `starstone_pillar`, `starglass` | Decor |
+| Block | `comet_core` | Comet impact node |
+| Block | `telescope` | Moon phase, shower forecast, one star per night |
+| Entity | `starfall:void_matriarch` | Boss on shower nights |
 
 ## Events
 - **Starfall:** ~3–5 stars per player per night.
 - **Meteor shower:** on new-moon nights, or when wished for: many more stars.
+- **Comets (v1.1):** 15% of nights (60% during showers) one landing is a comet with a crater.
+- **Matriarch (v1.1):** at midnight on shower nights, at most once per shower night.
+- **Constellations (v1.1):** 10 per-player achievements stored as a player dynamic property.

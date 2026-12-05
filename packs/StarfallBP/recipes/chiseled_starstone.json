@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:chiseled_starstone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "D",
+      "#"
+    ],
+    "key": {
+      "D": {
+        "item": "starfall:stardust"
+      },
+      "#": {
+        "item": "starfall:polished_starstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "starfall:stardust"
+      }
+    ],
+    "result": {
+      "item": "starfall:chiseled_starstone",
+      "count": 1
+    }
+  }
+}

@@ -106,3 +106,27 @@ write("shower/start", mix(rise, *[at(bell(rng.choice(PENTA) * 2, 0.6, 0.4, 0.3),
 # Starbloom growth: a soft pluck.
 write("bloom/grow", mix(bell(1046.5, 0.6, 0.35, 0.8), at(bell(1568, 0.5, 0.3, 0.4), 0.05)))
 print("sounds written")
+
+# ---- v1.1 expansion ----
+# Comet: a long, deep roar sweeping down with crackling sparks.
+d = 4.0; x = t(d)
+f = 900 * np.exp(-x * 0.7) + 60
+roar = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.35 + lowpass(noise(d), 0.04) * 1.4
+roar *= np.sin(np.pi * x / d) ** 1.2
+write("comet/fall", mix(roar, *[at(bell(rng.choice(PENTA) * 2, 0.3, 0.1, 0.2), rng.uniform(0, 3.5)) for _ in range(18)], d=d))
+# Matriarch roar: low growl with a chorus of chitters.
+d = 2.0; x = t(d)
+growl = (np.sin(2 * np.pi * 55 * x) + 0.5 * np.sin(2 * np.pi * 82 * x)) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * x))
+growl = growl * np.minimum(1, x / 0.2) * np.exp(-x * 1.2) + lowpass(noise(d), 0.15) * np.exp(-x * 1.5) * 0.8
+write("matriarch/roar", mix(growl, at(chitter(0.6, 70), 0.3) * 0.6))
+# Eclipse pulse: a whoomp that drains away.
+d = 1.6; x = t(d)
+pulse = np.sin(2 * np.pi * np.cumsum(np.linspace(220, 40, len(x))) / SR) * np.exp(-x * 2.5) + lowpass(noise(d), 0.05) * np.exp(-x * 3)
+write("matriarch/pulse", pulse)
+# Constellation unlocked: bright ascending chime.
+write("ui/constellation", mix(*[at(bell(f, 1.2, 0.8, 0.8), i * 0.08) for i, f in enumerate([659.25, 783.99, 987.77, 1318.5, 1568.0])]))
+# Staff cast: quick zap with a sparkle.
+d = 0.5; x = t(d)
+zap = np.sin(2 * np.pi * np.cumsum(np.linspace(400, 1800, len(x))) / SR) * np.exp(-x * 8) * 0.6
+write("staff/cast", mix(zap, at(bell(1568, 0.4, 0.25, 0.5), 0.05)))
+print("expansion sounds written")

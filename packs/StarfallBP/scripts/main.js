@@ -9,6 +9,13 @@ import { initCompass } from "./compass.js";
 import { initCombat } from "./combat.js";
 import { openJournal } from "./journal.js";
 import { registerBlockComponents } from "./blocks.js";
+import { initComets } from "./comets.js";
+import { initMatriarch } from "./matriarch.js";
+import { initGear, nightBlade, starPick } from "./gear.js";
+import { starcallerStaff } from "./staff.js";
+import { cometCookie, starlightTonic } from "./wonders.js";
+import { unlock, unlockAll } from "./constellations.js";
+import { hooks } from "./stars.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry }) => {
   registerBlockComponents(blockComponentRegistry);
@@ -17,6 +24,11 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
       system.run(() => openJournal(source));
     },
   });
+  itemComponentRegistry.registerCustomComponent("starfall:night_blade", nightBlade);
+  itemComponentRegistry.registerCustomComponent("starfall:star_pick", starPick);
+  itemComponentRegistry.registerCustomComponent("starfall:starcaller_staff", starcallerStaff);
+  itemComponentRegistry.registerCustomComponent("starfall:comet_cookie", cometCookie);
+  itemComponentRegistry.registerCustomComponent("starfall:starlight_tonic", starlightTonic);
 });
 
 world.afterEvents.worldLoad.subscribe(() => {
@@ -25,6 +37,26 @@ world.afterEvents.worldLoad.subscribe(() => {
   initMoths();
   initCompass();
   initCombat();
+  initComets();
+  initMatriarch();
+  initGear();
+  hooks.shower.push(() => unlockAll("shower_witness"));
+
+  // Harvesting a ripe Starbloom.
+  world.afterEvents.playerBreakBlock.subscribe(({ player, brokenBlockPermutation }) => {
+    if (brokenBlockPermutation.type.id !== ID.starbloom) return;
+    if (/** @type {any} */ (brokenBlockPermutation).getState("starfall:growth") === 3) unlock(player, "gardener");
+  });
+
+  // Taming a Glimmer: credit the closest player.
+  world.afterEvents.dataDrivenEntityTrigger.subscribe(
+    ({ entity, eventId }) => {
+      if (eventId !== "starfall:on_tame") return;
+      const near = entity.dimension.getPlayers({ location: entity.location, maxDistance: 8, closest: 1 })[0];
+      if (near) unlock(near, "tamer");
+    },
+    { entityTypes: [ID.glimmer] }
+  );
 });
 
 // First join: hand over the Star Journal.

@@ -33,6 +33,27 @@
     },
     "starfall_starbloom_3": {
       "textures": "textures/blocks/starfall/starbloom_3"
+    },
+    "starfall_polished_starstone": {
+      "textures": "textures/blocks/starfall/polished_starstone"
+    },
+    "starfall_chiseled_starstone": {
+      "textures": "textures/blocks/starfall/chiseled_starstone"
+    },
+    "starfall_starstone_pillar": {
+      "textures": "textures/blocks/starfall/starstone_pillar"
+    },
+    "starfall_starstone_pillar_top": {
+      "textures": "textures/blocks/starfall/starstone_pillar_top"
+    },
+    "starfall_starglass": {
+      "textures": "textures/blocks/starfall/starglass"
+    },
+    "starfall_comet_core": {
+      "textures": "textures/blocks/starfall/comet_core"
+    },
+    "starfall_telescope": {
+      "textures": "textures/blocks/starfall/telescope"
     }
   }
 }

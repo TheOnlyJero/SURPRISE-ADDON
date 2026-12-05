@@ -5,6 +5,8 @@ import { removeStar } from "./store.js";
 import { starCollected } from "./stars.js";
 import { growBloom } from "./glimmers.js";
 import { openAltar } from "./altar.js";
+import { unlock } from "./constellations.js";
+import { telescope } from "./wonders.js";
 
 /** Starblooms only grow at night, under open sky. Stardust feeds them by hand. */
 const starbloomComponent = {
@@ -34,9 +36,21 @@ const starbloomComponent = {
 
 const fallenStarComponent = {
   /** @param {import("@minecraft/server").BlockComponentPlayerBreakEvent} e */
-  onPlayerBreak({ block, dimension }) {
+  onPlayerBreak({ block, dimension, player }) {
     removeStar(block.location);
     starCollected(dimension, block.center());
+    if (player) unlock(player, "first_star");
+  },
+};
+
+const cometCoreComponent = {
+  /** @param {import("@minecraft/server").BlockComponentPlayerBreakEvent} e */
+  onPlayerBreak({ block, dimension, player }) {
+    removeStar(block.location);
+    const c = block.center();
+    starCollected(dimension, c);
+    particle(dimension, PARTICLE.impact, c);
+    if (player) unlock(player, "comet_chaser");
   },
 };
 
@@ -55,4 +69,6 @@ export function registerBlockComponents(registry) {
   registry.registerCustomComponent("starfall:starbloom", starbloomComponent);
   registry.registerCustomComponent("starfall:fallen_star", fallenStarComponent);
   registry.registerCustomComponent("starfall:wishing_altar", altarComponent);
+  registry.registerCustomComponent("starfall:comet_core", cometCoreComponent);
+  registry.registerCustomComponent("starfall:telescope", telescope);
 }

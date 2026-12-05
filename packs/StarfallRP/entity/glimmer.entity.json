@@ -7,7 +7,9 @@
         "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/starfall/glimmer"
+        "default": "textures/entity/starfall/glimmer",
+        "ice": "textures/entity/starfall/glimmer_ice",
+        "rose": "textures/entity/starfall/glimmer_rose"
       },
       "geometry": {
         "default": "geometry.starfall.glimmer"
@@ -24,7 +26,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.starfall.default"
+        "controller.render.starfall.glimmer"
       ],
       "spawn_egg": {
         "base_color": "#f7d978",

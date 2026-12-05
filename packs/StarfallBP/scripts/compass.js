@@ -41,7 +41,8 @@ function tick() {
     let rel = target - p.getRotation().y;
     rel = ((((rel + 180) % 360) + 360) % 360) - 180;
     const dist = Math.round(Math.sqrt(bestD));
-    p.onScreenDisplay.setActionBar({ rawtext: [{ text: arrow(rel) + "§r  " }, tr("starfall.compass.distance", [dist])] });
+    const label = best.kind === "comet" ? "starfall.compass.comet" : "starfall.compass.distance";
+    p.onScreenDisplay.setActionBar({ rawtext: [{ text: arrow(rel) + "§r  " }, tr(label, [dist])] });
   }
 }
 
