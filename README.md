@@ -49,7 +49,7 @@ de luna nueva (o con el deseo del Llamador de Estrellas), con unas 25.
 No he podido abrir Minecraft, así que **nada está probado dentro del juego**. Lo que sí he verificado:
 - Versiones sacadas de fuentes oficiales: `Mojang/bedrock-samples` (1.26.60, `min_engine_version [1,26,60]`)
   y npm (`@minecraft/server` 2.11.0 y `@minecraft/server-ui` 2.3.0, publicados con 1.26.60).
-- Los 10 scripts pasan `tsc --checkJs` contra los tipos oficiales de esas versiones, sin errores.
+- Los 12 módulos de script pasan `tsc --checkJs` contra los tipos oficiales de esas versiones, sin errores.
 - 258 comprobaciones cruzadas propias (`tools/validate.py`): texturas, geometrías, animaciones,
   partículas, sonidos, tablas de botín, recetas, componentes personalizados registrados y todas
   las claves de idioma usadas por los scripts.
