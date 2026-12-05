@@ -21,3 +21,11 @@
   stone bricks, lantern, end stone).
 - **Sounds:** short custom OGGs synthesized with ffmpeg (chimes, chirps), plus
   vanilla sounds where they already fit.
+- **Landing rules:** stars never land on water, leaves, glass, fences or walls; they crush
+  small plants and snow layers instead of floating above them.
+- **Gorged moths** remember eaten stars both in memory and in an entity dynamic property, so the
+  shards drop even if the entity is already invalid when the death event runs.
+- **Schema note:** the Blockception schema wants `hover_height` as an object; the official 1.26 Allay
+  uses an array, so the Glimmer follows the official file.
+- **Validation:** `tsc --checkJs` against the official typings, `tools/validate.py` (cross-references)
+  and `tools/schema_check.py` (community JSON schemas). No in-game testing was possible.

@@ -1,0 +1,30 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "starfall:glimmer": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.15
+        ],
+        "events": {
+          "ambient": "starfall.glimmer.ambient",
+          "hurt": "starfall.glimmer.hurt",
+          "death": "starfall.glimmer.death"
+        }
+      },
+      "starfall:void_moth": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.1
+        ],
+        "events": {
+          "ambient": "starfall.moth.ambient",
+          "hurt": "starfall.moth.hurt",
+          "death": "starfall.moth.death"
+        }
+      }
+    }
+  }
+}

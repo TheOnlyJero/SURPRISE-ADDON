@@ -98,7 +98,12 @@
           }
         ]
       },
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:ambient_sound_interval": {
+        "event_name": "ambient",
+        "range": 8.0,
+        "value": 5.0
+      }
     },
     "events": {
       "starfall:dissolve": {

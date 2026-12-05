@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "starfall:shooting_star",
+      "materials": {
+        "default": "snowball"
+      },
+      "textures": {
+        "default": "textures/items/starfall/shooting_star"
+      },
+      "geometry": {
+        "default": "geometry.item_sprite"
+      },
+      "render_controllers": [
+        "controller.render.item_sprite"
+      ],
+      "animations": {
+        "flying": "animation.actor.billboard",
+        "trail_ctrl": "controller.animation.starfall.shooting_star"
+      },
+      "particle_effects": {
+        "trail": "starfall:shooting_star_trail"
+      },
+      "scripts": {
+        "animate": [
+          "flying",
+          "trail_ctrl"
+        ]
+      }
+    }
+  }
+}

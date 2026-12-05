@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "starfall",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "starfall_star_shard": {
+      "textures": "textures/items/starfall/star_shard"
+    },
+    "starfall_stardust": {
+      "textures": "textures/items/starfall/stardust"
+    },
+    "starfall_starseed": {
+      "textures": "textures/items/starfall/starseed"
+    },
+    "starfall_star_compass": {
+      "textures": "textures/items/starfall/star_compass"
+    },
+    "starfall_shooting_star": {
+      "textures": "textures/items/starfall/shooting_star"
+    },
+    "starfall_star_journal": {
+      "textures": "textures/items/starfall/star_journal"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "starfall:glimmer_dust",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/starfall_particles"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 10
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 0.5,
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.8, 1.4)"
+      },
+      "minecraft:particle_initial_speed": "math.random(0.4, 1.0)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 1.2
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.18 * (1 - variable.particle_age / variable.particle_lifetime)",
+          "0.18 * (1 - variable.particle_age / variable.particle_lifetime)"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 32,
+          "texture_height": 8,
+          "uv": [
+            "8 + math.floor(variable.particle_random_2 * 2) * 8",
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "gradient": {
+            "0.00": "#FFFFFFCC",
+            "0.50": "#CC99F2FF",
+            "1.00": "#0066B2FF"
+          },
+          "interpolant": "variable.particle_age / variable.particle_lifetime"
+        }
+      }
+    }
+  }
+}

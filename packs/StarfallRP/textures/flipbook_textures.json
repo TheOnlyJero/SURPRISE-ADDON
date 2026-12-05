@@ -1,0 +1,8 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/starfall/fallen_star",
+    "atlas_tile": "starfall_fallen_star",
+    "ticks_per_frame": 6,
+    "blend_frames": true
+  }
+]

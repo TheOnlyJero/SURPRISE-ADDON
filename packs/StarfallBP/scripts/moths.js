@@ -6,6 +6,8 @@ import { dist2, randRange, blockAt, particle, sound } from "./util.js";
 const EAT_KEY = "starfall:eat";
 const GORGED_KEY = "starfall:gorged";
 const RUN_TICKS = 10;
+/** Moths that ate stars: id -> {count, loc}. Kept in memory so death handling never reads an invalid entity. */
+const gorgedMoths = new Map();
 
 /**
  * Spawn a Void Moth some distance from a star, up in the air.
@@ -42,6 +44,8 @@ function mothTick() {
   if (moths.length === 0) return;
   for (const m of moths) {
     const loc = m.location;
+    const g = gorgedMoths.get(m.id);
+    if (g) g.loc = loc;
     const star = nearestStar(loc, 28);
     if (!star) continue;
     // A player close by distracts the moth: it fights instead of feeding.
@@ -80,7 +84,9 @@ function mothTick() {
       b.setType("minecraft:air");
       sound(dim, SOUND.devour, c, 1.5, randRange(0.8, 1.0));
       particle(dim, PARTICLE.mothDust, c);
-      m.setDynamicProperty(GORGED_KEY, (/** @type {number} */ (m.getDynamicProperty(GORGED_KEY) ?? 0)) + 1);
+      const count = (/** @type {number} */ (m.getDynamicProperty(GORGED_KEY) ?? 0)) + 1;
+      m.setDynamicProperty(GORGED_KEY, count);
+      gorgedMoths.set(m.id, { count, loc });
     }
     const stars = getStars();
     const i = stars.indexOf(star);
@@ -98,17 +104,22 @@ export function initMoths() {
   world.afterEvents.entityDie.subscribe(
     (e) => {
       const m = e.deadEntity;
-      let gorged = 0;
+      const mem = gorgedMoths.get(m.id);
+      gorgedMoths.delete(m.id);
+      let gorged = mem?.count ?? 0;
+      let loc = mem?.loc;
       try {
-        gorged = /** @type {number} */ (m.getDynamicProperty(GORGED_KEY) ?? 0);
+        // Also read the saved count, in case the world was reloaded since it ate.
+        gorged = Math.max(gorged, /** @type {number} */ (m.getDynamicProperty(GORGED_KEY) ?? 0));
+        loc = m.location;
       } catch {
-        return;
+        /* entity already gone: use the remembered values */
       }
-      if (gorged <= 0) return;
-      const loc = m.location;
+      if (gorged <= 0 || !loc) return;
+      const dim = world.getDimension("overworld");
       try {
-        m.dimension.spawnItem(new ItemStack(ID.starShard, Math.min(8, gorged * 2)), loc);
-        particle(m.dimension, PARTICLE.wish, loc);
+        dim.spawnItem(new ItemStack(ID.starShard, Math.min(8, gorged * 2)), loc);
+        particle(dim, PARTICLE.wish, loc);
       } catch {
         /* ignore */
       }

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "starfall:fallen_star": {
+    "sound": "amethyst_block"
+  },
+  "starfall:starstone": {
+    "sound": "stone"
+  },
+  "starfall:starstone_bricks": {
+    "sound": "stone"
+  },
+  "starfall:starbloom": {
+    "sound": "grass"
+  },
+  "starfall:star_lantern": {
+    "sound": "lantern"
+  },
+  "starfall:wishing_altar": {
+    "sound": "stone"
+  }
+}

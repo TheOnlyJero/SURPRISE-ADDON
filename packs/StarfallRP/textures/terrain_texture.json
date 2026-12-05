@@ -1,0 +1,38 @@
+{
+  "resource_pack_name": "starfall",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "starfall_starstone": {
+      "textures": "textures/blocks/starfall/starstone"
+    },
+    "starfall_starstone_bricks": {
+      "textures": "textures/blocks/starfall/starstone_bricks"
+    },
+    "starfall_altar_top": {
+      "textures": "textures/blocks/starfall/altar_top"
+    },
+    "starfall_altar_side": {
+      "textures": "textures/blocks/starfall/altar_side"
+    },
+    "starfall_fallen_star": {
+      "textures": "textures/blocks/starfall/fallen_star"
+    },
+    "starfall_star_lantern": {
+      "textures": "textures/blocks/starfall/star_lantern"
+    },
+    "starfall_starbloom_0": {
+      "textures": "textures/blocks/starfall/starbloom_0"
+    },
+    "starfall_starbloom_1": {
+      "textures": "textures/blocks/starfall/starbloom_1"
+    },
+    "starfall_starbloom_2": {
+      "textures": "textures/blocks/starfall/starbloom_2"
+    },
+    "starfall_starbloom_3": {
+      "textures": "textures/blocks/starfall/starbloom_3"
+    }
+  }
+}

@@ -22,6 +22,9 @@ function badLanding(typeId) {
   );
 }
 
+/** Small plants and snow layers that a star simply crushes. */
+const PLANT = /(short_grass|tall_grass|fern|flower|poppy|dandelion|tulip|orchid|allium|bluet|daisy|cornflower|lily_of_the_valley|dead_bush|sapling|mushroom|snow_layer|sweet_berry|torchflower|pink_petals|leaf_litter|wildflowers|bush|large_fern)/;
+
 /**
  * Pick a landing spot near a player: the air block above the topmost solid block.
  * @param {import("@minecraft/server").Player} player
@@ -39,7 +42,14 @@ function pickLanding(player) {
     } catch {
       continue;
     }
-    if (!top || top.isLiquid || top.isAir || badLanding(top.typeId)) continue;
+    if (!top || top.isLiquid || top.isAir) continue;
+    if (PLANT.test(top.typeId) && !top.typeId.includes("pot")) {
+      // Land in the plant's place, on the ground below it.
+      const ground = top.below();
+      if (!ground || ground.isAir || ground.isLiquid || badLanding(ground.typeId) || PLANT.test(ground.typeId)) continue;
+      return { x, y: top.y, z };
+    }
+    if (badLanding(top.typeId)) continue;
     const above = blockAt(dim, { x, y: top.y + 1, z });
     if (!above || !above.isAir) continue;
     return { x, y: top.y + 1, z };
@@ -57,7 +67,7 @@ export function dropStar(land, quiet = false) {
   const a = Math.random() * Math.PI * 2;
   const start = {
     x: land.x + 0.5 + Math.cos(a) * 34,
-    y: land.y + 70,
+    y: Math.min(land.y + 70, 310),
     z: land.z + 0.5 + Math.sin(a) * 34,
   };
   const end = { x: land.x + 0.5, y: land.y + 0.5, z: land.z + 0.5 };
@@ -94,7 +104,9 @@ function impact(land) {
   const dim = overworld();
   const block = blockAt(dim, land);
   if (!block) return;
-  if (!block.isAir) {
+  if (!block.isAir && PLANT.test(block.typeId)) {
+    block.setType(ID.fallenStar);
+  } else if (!block.isAir) {
     // Something moved into the way; land on top of it instead if possible.
     const up = blockAt(dim, { x: land.x, y: land.y + 1, z: land.z });
     if (!up || !up.isAir) return;

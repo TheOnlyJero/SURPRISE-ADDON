@@ -19,7 +19,7 @@
       "minecraft:destructible_by_explosion": { "explosion_resistance": 3.5 },
       "minecraft:map_color": "#9fd8ff",
       "minecraft:placement_filter": {
-        "conditions": [ { "allowed_faces": ["up", "down"] } ]
+        "conditions": [ { "allowed_faces": ["up"] } ]
       },
       "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"]
     }

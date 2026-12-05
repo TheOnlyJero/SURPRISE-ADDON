@@ -1,0 +1,68 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "starfall:star_beacon",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/starfall_particles"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 6
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0
+      },
+      "minecraft:emitter_shape_box": {
+        "half_dimensions": [
+          0.08,
+          0.3,
+          0.08
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(2.4, 3.2)"
+      },
+      "minecraft:particle_initial_speed": "math.random(5, 7)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 0.2
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          0.22,
+          0.22
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 32,
+          "texture_height": 8,
+          "uv": [
+            8,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "gradient": {
+            "0.00": "#FFFFFFE6",
+            "0.50": "#CCB2E6FF",
+            "1.00": "#006699FF"
+          },
+          "interpolant": "variable.particle_age / variable.particle_lifetime"
+        }
+      }
+    }
+  }
+}

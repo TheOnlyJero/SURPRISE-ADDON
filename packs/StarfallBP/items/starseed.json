@@ -17,11 +17,21 @@
       "minecraft:block_placer": {
         "block": "starfall:starbloom",
         "use_on": [
-          "minecraft:farmland",
-          "minecraft:grass_block",
-          "minecraft:dirt",
-          "minecraft:podzol",
-          "minecraft:moss_block"
+          {
+            "name": "minecraft:farmland"
+          },
+          {
+            "name": "minecraft:grass_block"
+          },
+          {
+            "name": "minecraft:dirt"
+          },
+          {
+            "name": "minecraft:podzol"
+          },
+          {
+            "name": "minecraft:moss_block"
+          }
         ]
       },
       "minecraft:compostable": {
