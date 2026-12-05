@@ -1,0 +1,181 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "starfall:glimmer",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "creature"
+    },
+    "component_groups": {
+      "starfall:wild": {
+        "minecraft:tameable": {
+          "probability": 0.34,
+          "tame_items": [
+            "starfall:stardust"
+          ],
+          "tame_event": {
+            "event": "starfall:on_tame",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.tempt": {
+          "priority": 3,
+          "speed_multiplier": 6,
+          "within_radius": 12,
+          "can_tempt_vertically": true,
+          "items": [
+            "starfall:stardust"
+          ]
+        },
+        "minecraft:type_family": {
+          "family": [
+            "glimmer",
+            "glimmer_wild",
+            "mob"
+          ]
+        }
+      },
+      "starfall:tamed": {
+        "minecraft:is_tamed": {},
+        "minecraft:behavior.follow_owner": {
+          "priority": 3,
+          "speed_multiplier": 8,
+          "start_distance": 8,
+          "stop_distance": 3,
+          "can_teleport": true
+        },
+        "minecraft:type_family": {
+          "family": [
+            "glimmer",
+            "glimmer_tame",
+            "mob"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 8,
+        "max": 8
+      },
+      "minecraft:collision_box": {
+        "width": 0.4,
+        "height": 0.45
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:can_fly": {},
+      "minecraft:movement": {
+        "value": 0.12
+      },
+      "minecraft:flying_speed": {
+        "value": 0.12
+      },
+      "minecraft:movement.hover": {},
+      "minecraft:navigation.hover": {
+        "can_path_from_air": true,
+        "can_path_over_water": true,
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "can_sink": false,
+        "can_pass_doors": true
+      },
+      "minecraft:follow_range": {
+        "value": 32
+      },
+      "minecraft:jump.static": {},
+      "minecraft:breathable": {
+        "totalSupply": 15,
+        "suffocateTime": 0
+      },
+      "minecraft:nameable": {},
+      "minecraft:leashable": {},
+      "minecraft:balloonable": {
+        "mass": 0.5
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:loot": {
+        "table": "loot_tables/entities/glimmer.json"
+      },
+      "minecraft:behavior.float": {
+        "priority": 7
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 2.0
+      },
+      "minecraft:behavior.random_hover": {
+        "priority": 8,
+        "xz_dist": 8,
+        "y_dist": 6,
+        "y_offset": -1,
+        "interval": 1,
+        "hover_height": [
+          1,
+          4
+        ]
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 9,
+        "look_distance": 6
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_owner",
+                    "subject": "other"
+                  }
+                ]
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "starfall:wild"
+          ]
+        }
+      },
+      "starfall:on_tame": {
+        "remove": {
+          "component_groups": [
+            "starfall:wild"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "starfall:tamed"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "starfall:shooting_star",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "starfall_shooting_star",
+      "minecraft:display_name": {
+        "value": "item.starfall:shooting_star.name"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:throwable": {
+        "do_swing_animation": true,
+        "launch_power_scale": 1.6,
+        "max_launch_power": 1.6
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "starfall:shooting_star"
+      },
+      "minecraft:cooldown": {
+        "category": "starfall:shooting_star",
+        "duration": 0.5
+      }
+    }
+  }
+}

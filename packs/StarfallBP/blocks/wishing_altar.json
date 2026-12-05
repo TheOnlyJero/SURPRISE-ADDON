@@ -1,0 +1,27 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "starfall:wishing_altar",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:display_name": "tile.starfall:wishing_altar.name",
+      "minecraft:geometry": "geometry.starfall.wishing_altar",
+      "minecraft:material_instances": {
+        "*": { "texture": "starfall_altar_side" },
+        "top": { "texture": "starfall_altar_top", "face_dimming": false },
+        "bottom": { "texture": "starfall_starstone_bricks" }
+      },
+      "minecraft:collision_box": { "origin": [-8, 0, -8], "size": [16, 12, 16] },
+      "minecraft:selection_box": { "origin": [-8, 0, -8], "size": [16, 12, 16] },
+      "minecraft:light_emission": 7,
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 3.0 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 1200 },
+      "minecraft:map_color": "#3d3a6b",
+      "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
+      "starfall:wishing_altar": {}
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:star_compass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " S ",
+      "SCS",
+      " S "
+    ],
+    "key": {
+      "S": {
+        "item": "starfall:star_shard"
+      },
+      "C": {
+        "item": "minecraft:compass"
+      }
+    },
+    "unlock": [
+      {
+        "item": "starfall:star_shard"
+      }
+    ],
+    "result": {
+      "item": "starfall:star_compass",
+      "count": 1
+    }
+  }
+}

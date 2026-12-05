@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "starfall:starstone",
+      "menu_category": { "category": "construction" }
+    },
+    "components": {
+      "minecraft:display_name": "tile.starfall:starstone.name",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": { "texture": "starfall_starstone" }
+      },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 1.5 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 6 },
+      "minecraft:light_emission": 2,
+      "minecraft:map_color": "#4b4a78",
+      "minecraft:tags": ["stone", "minecraft:is_pickaxe_item_destructible"]
+    }
+  }
+}

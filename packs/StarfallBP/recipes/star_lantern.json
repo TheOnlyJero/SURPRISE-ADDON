@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:star_lantern"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "###",
+      "#S#",
+      "###"
+    ],
+    "key": {
+      "#": {
+        "item": "minecraft:iron_nugget"
+      },
+      "S": {
+        "item": "starfall:star_shard"
+      }
+    },
+    "unlock": [
+      {
+        "item": "starfall:star_shard"
+      }
+    ],
+    "result": {
+      "item": "starfall:star_lantern",
+      "count": 1
+    }
+  }
+}

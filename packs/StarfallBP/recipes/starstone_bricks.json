@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:starstone_bricks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "##",
+      "##"
+    ],
+    "key": {
+      "#": {
+        "item": "starfall:starstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "starfall:starstone"
+      }
+    ],
+    "result": {
+      "item": "starfall:starstone_bricks",
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "starfall:starseed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "starfall:stardust"
+      },
+      {
+        "item": "minecraft:wheat_seeds"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "starfall:stardust"
+      }
+    ],
+    "result": {
+      "item": "starfall:starseed",
+      "count": 2
+    }
+  }
+}
