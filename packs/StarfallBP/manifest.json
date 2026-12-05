@@ -1,0 +1,34 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "uuid": "778b3471-5bf3-4561-b2fb-f422d66772c9",
+    "version": [1, 1, 0],
+    "min_engine_version": [1, 26, 60]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "36787236-757c-439d-a92e-f238eba4ebfa",
+      "version": [1, 1, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "e5d8e131-6c8d-48ee-bf58-455afbd6e9a4",
+      "version": [1, 1, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    { "uuid": "23b047ff-0a95-44b8-b3a1-8776d48dd7d4", "version": [1, 1, 0] },
+    { "module_name": "@minecraft/server", "version": "2.11.0" },
+    { "module_name": "@minecraft/server-ui", "version": "2.3.0" }
+  ],
+  "metadata": {
+    "authors": ["Claude (for Jero)"],
+    "license": "All rights reserved",
+    "product_type": "addon"
+  }
+}

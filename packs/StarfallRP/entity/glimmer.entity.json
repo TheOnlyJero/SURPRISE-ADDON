@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "starfall:glimmer",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/starfall/glimmer",
+        "ice": "textures/entity/starfall/glimmer_ice",
+        "rose": "textures/entity/starfall/glimmer_rose"
+      },
+      "geometry": {
+        "default": "geometry.starfall.glimmer"
+      },
+      "animations": {
+        "idle": "animation.starfall.glimmer.idle"
+      },
+      "particle_effects": {
+        "aura": "starfall:glimmer_aura"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.starfall.glimmer"
+      ],
+      "spawn_egg": {
+        "base_color": "#f7d978",
+        "overlay_color": "#7fd6ff"
+      }
+    }
+  }
+}

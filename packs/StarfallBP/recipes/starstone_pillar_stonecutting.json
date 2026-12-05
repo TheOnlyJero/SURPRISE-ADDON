@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "starfall:starstone_pillar_stonecutting"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "starfall:starstone"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "starfall:starstone"
+      }
+    ],
+    "result": {
+      "item": "starfall:starstone_pillar",
+      "count": 1
+    }
+  }
+}

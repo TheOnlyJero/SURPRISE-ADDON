@@ -1,0 +1,55 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "starfall:shooting_star",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "shooting_star"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "eye_height",
+        "angle_offset": 0.0,
+        "offset": [
+          0,
+          -0.1,
+          0
+        ],
+        "on_hit": {
+          "impact_damage": {
+            "damage": {
+              "min": 4,
+              "max": 4
+            },
+            "knockback": true
+          },
+          "remove_on_hit": {}
+        },
+        "gravity": 0.02,
+        "power": 1.6,
+        "isolated_physics": false
+      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 100.0,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}

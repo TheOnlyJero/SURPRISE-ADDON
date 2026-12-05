@@ -1,0 +1,232 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "starfall.star.fall": {
+      "category": "weather",
+      "sounds": [
+        {
+          "name": "sounds/starfall/star/fall",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "min_distance": 8,
+      "max_distance": 96
+    },
+    "starfall.star.impact": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/starfall/star/impact",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "min_distance": 4,
+      "max_distance": 64
+    },
+    "starfall.star.collect": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/starfall/star/collect",
+          "volume": 0.9,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.star.cool": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/starfall/star/cool",
+          "volume": 0.8,
+          "pitch": 1.0
+        }
+      ],
+      "min_distance": 2,
+      "max_distance": 32
+    },
+    "starfall.glimmer.ambient": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/starfall/glimmer/ambient1",
+          "volume": 0.5,
+          "pitch": 1.0
+        },
+        {
+          "name": "sounds/starfall/glimmer/ambient2",
+          "volume": 0.5,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.glimmer.hurt": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/starfall/glimmer/hurt",
+          "volume": 0.7,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.glimmer.death": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/starfall/glimmer/death",
+          "volume": 0.8,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.moth.ambient": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/moth/ambient",
+          "volume": 0.6,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.moth.hurt": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/moth/hurt",
+          "volume": 0.8,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.moth.death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/moth/death",
+          "volume": 0.9,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.moth.devour": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/moth/devour",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "min_distance": 4,
+      "max_distance": 48
+    },
+    "starfall.altar.wish": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/starfall/altar/wish",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.shower.start": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/starfall/shower/start",
+          "volume": 0.9,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.bloom.grow": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/starfall/bloom/grow",
+          "volume": 0.7,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.comet.fall": {
+      "category": "weather",
+      "sounds": [
+        {
+          "name": "sounds/starfall/comet/fall",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.matriarch.roar": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/matriarch/roar",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "min_distance": 8,
+      "max_distance": 96
+    },
+    "starfall.matriarch.pulse": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/matriarch/pulse",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ],
+      "min_distance": 4,
+      "max_distance": 48
+    },
+    "starfall.matriarch.hurt": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/moth/hurt",
+          "volume": 1.0,
+          "pitch": 0.6
+        }
+      ]
+    },
+    "starfall.matriarch.death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/starfall/matriarch/roar",
+          "volume": 1.0,
+          "pitch": 0.7
+        }
+      ]
+    },
+    "starfall.constellation": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/starfall/ui/constellation",
+          "volume": 0.9,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "starfall.staff.cast": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/starfall/staff/cast",
+          "volume": 0.8,
+          "pitch": 1.0
+        }
+      ]
+    }
+  }
+}

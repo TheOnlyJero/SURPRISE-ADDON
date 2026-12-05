@@ -1,0 +1,204 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.starfall.void_moth",
+        "texture_width": 64,
+        "texture_height": 32,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "locators": {
+            "core": [
+              0,
+              8,
+              0
+            ]
+          },
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                6,
+                -3
+              ],
+              "size": [
+                4,
+                4,
+                6
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.5,
+                6.5,
+                3
+              ],
+              "size": [
+                3,
+                3,
+                5
+              ],
+              "uv": [
+                0,
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            8,
+            -3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                6,
+                -6
+              ],
+              "size": [
+                4,
+                4,
+                3
+              ],
+              "uv": [
+                20,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "antennae",
+          "parent": "head",
+          "pivot": [
+            0,
+            10,
+            -5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                10,
+                -7
+              ],
+              "size": [
+                0,
+                3,
+                3
+              ],
+              "uv": [
+                34,
+                0
+              ]
+            },
+            {
+              "origin": [
+                1.5,
+                10,
+                -7
+              ],
+              "size": [
+                0,
+                3,
+                3
+              ],
+              "uv": [
+                34,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_wing",
+          "parent": "body",
+          "pivot": [
+            -2,
+            9.5,
+            -1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -14,
+                9.5,
+                -4
+              ],
+              "size": [
+                12,
+                0,
+                10
+              ],
+              "uv": [
+                0,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_wing",
+          "parent": "body",
+          "pivot": [
+            2,
+            9.5,
+            -1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                9.5,
+                -4
+              ],
+              "size": [
+                12,
+                0,
+                10
+              ],
+              "uv": [
+                0,
+                18
+              ],
+              "mirror": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

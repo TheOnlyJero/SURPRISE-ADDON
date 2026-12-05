@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.40",
+  "starfall:fallen_star": {
+    "sound": "amethyst_block"
+  },
+  "starfall:starstone": {
+    "sound": "stone"
+  },
+  "starfall:starstone_bricks": {
+    "sound": "stone"
+  },
+  "starfall:starbloom": {
+    "sound": "grass"
+  },
+  "starfall:star_lantern": {
+    "sound": "lantern"
+  },
+  "starfall:wishing_altar": {
+    "sound": "stone"
+  },
+  "starfall:polished_starstone": {
+    "sound": "stone"
+  },
+  "starfall:chiseled_starstone": {
+    "sound": "stone"
+  },
+  "starfall:starstone_pillar": {
+    "sound": "stone"
+  },
+  "starfall:starglass": {
+    "sound": "glass"
+  },
+  "starfall:comet_core": {
+    "sound": "amethyst_block"
+  },
+  "starfall:telescope": {
+    "sound": "wood"
+  }
+}

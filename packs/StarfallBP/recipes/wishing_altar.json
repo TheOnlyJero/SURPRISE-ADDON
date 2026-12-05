@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:wishing_altar"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SSS",
+      "DBD",
+      "BBB"
+    ],
+    "key": {
+      "S": {
+        "item": "starfall:star_shard"
+      },
+      "D": {
+        "item": "starfall:stardust"
+      },
+      "B": {
+        "item": "starfall:starstone_bricks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "starfall:starstone"
+      }
+    ],
+    "result": {
+      "item": "starfall:wishing_altar",
+      "count": 1
+    }
+  }
+}

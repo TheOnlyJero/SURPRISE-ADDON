@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "starfall:starstone_pillar"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "#",
+      "#"
+    ],
+    "key": {
+      "#": {
+        "item": "starfall:polished_starstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "starfall:polished_starstone"
+      }
+    ],
+    "result": {
+      "item": "starfall:starstone_pillar",
+      "count": 2
+    }
+  }
+}
