@@ -3,24 +3,64 @@
   "minecraft:block": {
     "description": {
       "identifier": "starfall:fallen_star",
-      "menu_category": { "category": "nature" }
+      "menu_category": {
+        "category": "nature"
+      }
     },
     "components": {
       "minecraft:display_name": "tile.starfall:fallen_star.name",
       "minecraft:geometry": "geometry.starfall.fallen_star",
       "minecraft:material_instances": {
-        "*": { "texture": "starfall_fallen_star", "render_method": "opaque", "ambient_occlusion": false, "face_dimming": false }
+        "*": {
+          "texture": "starfall_fallen_star",
+          "render_method": "opaque",
+          "ambient_occlusion": 0.0,
+          "face_dimming": false
+        }
       },
-      "minecraft:collision_box": { "origin": [-6, 0, -6], "size": [12, 11, 12] },
-      "minecraft:selection_box": { "origin": [-6, 0, -6], "size": [12, 11, 12] },
+      "minecraft:collision_box": [
+        {
+          "origin": [
+            -6,
+            0,
+            -6
+          ],
+          "size": [
+            12,
+            11,
+            12
+          ]
+        }
+      ],
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          11,
+          12
+        ]
+      },
       "minecraft:light_emission": 15,
       "minecraft:light_dampening": 0,
-      "minecraft:destructible_by_mining": { "seconds_to_destroy": 1.0 },
-      "minecraft:destructible_by_explosion": { "explosion_resistance": 6 },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
       "minecraft:map_color": "#fff2a8",
       "minecraft:loot": "loot_tables/blocks/fallen_star.json",
-      "minecraft:destruction_particles": { "texture": "starfall_fallen_star", "particle_count": 60 },
-      "minecraft:tags": ["starfall:star"],
+      "minecraft:destruction_particles": {
+        "texture": "starfall_fallen_star",
+        "particle_count": 60
+      },
+      "minecraft:tags": [
+        "starfall:star"
+      ],
       "starfall:fallen_star": {}
     }
   }
